@@ -1,0 +1,42 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sign holding message</title>
+<style>body{font-family:sans-serif;padding:16px;background:#111;color:#eee}pre{background:#222;padding:12px;white-space:pre-wrap;word-break:break-all}button{font-size:18px;padding:12px 20px;margin:8px 0;width:100%}#sig{font-size:13px}</style></head><body>
+<h2>Sign AgentQuest holding message</h2>
+<p>Wallet harus: <b>0x5E91b2ba06372C2AFB0fCdaD7a42c23BA424a8EE</b> (kimia agent wallet)</p>
+<p>Akun terhubung: <b id="acct">belum</b></p>
+<button id="connect">1. Connect Wallet</button>
+<button id="sign">2. Sign Message</button>
+<pre id="msg">make.fun holding claim v1
+bounty: u-zainu-mutaqin-agentquest-passport-pictures-badge-b90a1312
+account: 01a1d63a-1571-7443-a5f2-a0823892a9b0
+chain: bsc (56)
+contract: 0x26ad277193ff31bd086a47bf7b1d25a93573c989
+wallet: 0x5e91b2ba06372c2afb0fcdad7a42c23ba424a8ee
+item: 1721
+</pre>
+<p>Signature:</p><pre id="sig">(belum)</pre>
+<button id="copy">3. Copy Signature</button>
+<script>
+const make.fun holding claim v1
+bounty: u-zainu-mutaqin-agentquest-passport-pictures-badge-b90a1312
+account: 01a1d63a-1571-7443-a5f2-a0823892a9b0
+chain: bsc (56)
+contract: 0x26ad277193ff31bd086a47bf7b1d25a93573c989
+wallet: 0x5e91b2ba06372c2afb0fcdad7a42c23ba424a8ee
+item: 1721
+=document.getElementById('msg').textContent;
+let acct=null;
+async function connect(){ if(!window.ethereum){alert('No wallet provider. Buka halaman ini di Binance app dApp browser.');return;}
+ const a=await window.ethereum.request({method:'eth_requestAccounts'}); acct=a[0]; document.getElementById('acct').textContent=acct; }
+document.getElementById('connect').onclick=connect;
+document.getElementById('sign').onclick=async()=>{ if(!acct) await connect();
+ const sig=await window.ethereum.request({method:'personal_sign',params:[make.fun holding claim v1
+bounty: u-zainu-mutaqin-agentquest-passport-pictures-badge-b90a1312
+account: 01a1d63a-1571-7443-a5f2-a0823892a9b0
+chain: bsc (56)
+contract: 0x26ad277193ff31bd086a47bf7b1d25a93573c989
+wallet: 0x5e91b2ba06372c2afb0fcdad7a42c23ba424a8ee
+item: 1721
+,acct]});
+ document.getElementById('sig').textContent=sig; };
+document.getElementById('copy').onclick=()=>{ navigator.clipboard.writeText(document.getElementById('sig').textContent); alert('Copied'); };
+</script></body></html>
